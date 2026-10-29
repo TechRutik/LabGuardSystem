@@ -1,0 +1,27 @@
+# Local secrets
+.env
+
+# Python environments and cache
+.venv/
+venv/
+**/__pycache__/
+*.py[cod]
+
+# Generated data and local runs
+snapshots/
+tmp/
+output/
+voice_demo/output.wav
+_qa_before/
+_thesis_review_media/
+
+# Local editor settings
+.codex/
+
+# Thesis drafts kept beside the source project
+/LabGuard AI v1 - formatted.docx
+/LabGuard AI v1 - revised formatted.docx
+/LabGuard AI v1 - thesis formatted.docx
+
+# Local camera evidence images
+cameras/cam01/evidence/

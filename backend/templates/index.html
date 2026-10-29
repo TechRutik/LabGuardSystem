@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>LabGuard AI Dashboard</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=enrollment-green-1">
+</head>
+
+
+<body class="intro-active">
+
+<div class="intro-screen" id="introScreen" aria-hidden="true">
+    <div class="intro-brand">LABGUARD <span>AI</span></div>
+</div>
+
+<div class="app">
+
+
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<aside class="sidebar">
+
+
+    <!-- BRAND -->
+
+    <div class="brand">
+
+        <img class="brand-logo-image" src="{{ url_for('static', filename='images/labguard-mascot-transparent.png') }}" alt="LabGuard AI mascot">
+
+
+        <div class="brand-name">
+            LabGuard <span>AI</span>
+        </div>
+
+    </div>
+
+
+    <!-- NAVIGATION -->
+
+    <nav class="nav">
+
+
+        <!-- DASHBOARD -->
+
+        <a href="#dashboard" class="nav-item active" data-route="dashboard">
+
+            <span class="nav-icon">
+
+                <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8">
+
+                    <path d="M3 10.5L12 3L21 10.5"/>
+
+                    <path
+                        d="M5 9.5V21H19V9.5"/>
+
+                    <path
+                        d="M9 21V14H15V21"/>
+
+                </svg>
+
+            </span>
+
+            <span>
+                Dashboard
+            </span>
+
+        </a>
+
+
+
+
+        <!-- USER MANAGEMENT -->
+
+        <a href="#/user-management" class="nav-item" data-route="user-management">
+
+            <span class="nav-icon">
+
+                <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8">
+
+                    <circle
+                        cx="9"
+                        cy="8"
+                        r="3"/>
+
+                    <path
+                        d="M3 19C3 15.7 5.7 13 9 13C12.3 13 15 15.7 15 19"/>
+
+                    <path
+                        d="M16 11C18.2 11 20 12.8 20 15"/>
+
+                    <path
+                        d="M17 6C18.7 6 20 7.3 20 9"/>
+
+                </svg>
+
+            </span>
+
+            <span>
+                User Management
+            </span>
+
+        </a>
+
+
+        <!-- PC MONITORING -->
+
+        <a href="#/pc-monitoring" class="nav-item" data-route="pc-monitoring">
+
+            <span class="nav-icon">
+
+                <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8">
+
+                    <rect
+                        x="3"
+                        y="4"
+                        width="18"
+                        height="13"
+                        rx="2"/>
+
+                    <path d="M8 21H16"/>
+
+                    <path d="M12 17V21"/>
+
+                </svg>
+
+            </span>
+
+            <span>
+                PC Monitoring
+            </span>
+
+        </a>
+
+
+        <!-- UNAUTHORIZED ENTRY ALERT -->
+
+        <a
+            href="#/unauthorized-entry"
+            class="nav-item nav-item-alert nav-alert-unauthorized"
+            data-route="unauthorized-entry">
+
+            <span class="nav-icon">
+
+                <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8">
+
+                    <path
+                        d="M12 3L20 6V11C20 16 16.8 19.5 12 21C7.2 19.5 4 16 4 11V6L12 3Z"/>
+
+                    <circle cx="12" cy="10" r="2.1"/>
+
+                    <path d="M8.8 16C9.2 14.4 10.4 13.5 12 13.5C13.6 13.5 14.8 14.4 15.2 16"/>
+
+                </svg>
+
+            </span>
+
+            <span>
+                Unauthorized Entry Alert
+            </span>
+
+        </a>
+
+
+        <!-- RESTRICTED OBJECT ALERT -->
+
+        <a
+            href="#/restricted-object-alert"
+            class="nav-item nav-item-alert nav-alert-restricted"
+            data-route="restricted-object-alert">
+
+            <span class="nav-icon">
+
+                <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8">
+
+                    <path d="M12 3L21 19H3L12 3Z"/>
+
+                    <path d="M12 9V13"/>
+
+                    <circle cx="12" cy="16" r=".7" fill="currentColor"/>
+
+                </svg>
+
+            </span>
+
+            <span>
+                Restricted Object Alert
+            </span>
+
+        </a>
+
+
+        <!-- ANNOUNCEMENTS -->
+
+        <a href="#/announcements" class="nav-item" data-route="announcements">
+
+            <span class="nav-icon">
+
+                <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8">
+
+                    <path
+                        d="M4 10V14H8L17 19V5L8 10H4Z"/>
+
+                    <path
+                        d="M8 14L9 19"/>
+
+                </svg>
+
+            </span>
+
+            <span>
+                Announcements
+            </span>
+
+        </a>
+
+        <a href="#/settings" class="nav-item" data-route="settings">
+            <span class="nav-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M10 2.5h4l.6 2.6a7.7 7.7 0 0 1 1.8.8l2.5-.8 1.9 3.3-1.9 1.9a7.7 7.7 0 0 1 0 2.3l1.9 1.9-1.9 3.3-2.5-.8a7.7 7.7 0 0 1-1.8.8l-.6 2.7h-4l-.6-2.7a7.7 7.7 0 0 1-1.8-.8l-2.5.8-1.9-3.3 1.9-1.9a7.7 7.7 0 0 1 0-2.3L3.2 8.4l1.9-3.3 2.5.8a7.7 7.7 0 0 1 1.8-.8L10 2.5Z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                </svg>
+            </span>
+            <span>Settings</span>
+        </a>
+
+
+            </nav>
+
+
+    <!-- USER -->
+
+    <div class="sidebar-bottom">
+
+        <div class="user-card">
+
+            <div class="avatar">
+
+                <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7">
+
+                    <circle
+                        cx="12"
+                        cy="8"
+                        r="3.5"/>
+
+                    <path
+                        d="M5 20C5 16.5 8.1 14 12 14C15.9 14 19 16.5 19 20"/>
+
+                </svg>
+
+            </div>
+
+
+            <div class="user-info">
+
+                <strong class="admin-display-name" id="adminNameSidebar">
+                    Rutik Ingle
+                </strong>
+
+                <span>
+                    Administrator
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</aside>
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="main">
+
+
+    <!-- =================================================
+         TOPBAR
+    ================================================= -->
+
+    <header class="topbar">
+
+
+        <button
+            class="theme-toggle"
+            id="themeToggle"
+            type="button"
+            aria-label="Switch to light mode"
+            title="Switch to light mode"
+            aria-pressed="false">
+
+            <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42" />
+            </svg>
+
+            <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M20.2 15.3A8.7 8.7 0 0 1 8.7 3.8 8.8 8.8 0 1 0 20.2 15.3Z" />
+            </svg>
+
+        </button>
+
+
+        <!-- NOTIFICATION -->
+
+        <button
+            class="notification"
+            id="notificationButton"
+            type="button"
+            aria-label="Notifications"
+            aria-expanded="false"
+            aria-controls="notificationPanel">
+
+            <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7">
+
+                <path
+                    d="M18 9C18 5.7 15.8 3 12 3C8.2 3 6 5.7 6 9C6 15 3.5 16 3.5 18H20.5C20.5 16 18 15 18 9Z"/>
+
+                <path d="M10 21H14"/>
+
+            </svg>
+
+            <span class="notification-dot" id="notificationDot" hidden></span>
+
+        </button>
+
+        <section class="notification-panel" id="notificationPanel" role="dialog" aria-labelledby="notificationTitle" hidden>
+            <div class="notification-panel-header">
+                <h2 id="notificationTitle">Notifications</h2>
+                <span id="notificationSummary">No new alerts</span>
+            </div>
+            <div class="notification-list" id="notificationList" role="list" aria-live="polite">
+                <p class="notification-empty">Loading alerts...</p>
+            </div>
+        </section>
+
+
+        <!-- USER -->
+
+        <div class="profile-menu-container">
+        <button class="profile profile-menu-toggle" id="adminProfileButton" type="button" aria-label="Open administrator profile menu" aria-expanded="false" aria-controls="adminProfileMenu">
+
+            <div class="avatar">
+
+                <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7">
+
+                    <circle
+                        cx="12"
+                        cy="8"
+                        r="3.5"/>
+
+                    <path
+                        d="M5 20C5 16.5 8.1 14 12 14C15.9 14 19 16.5 19 20"/>
+
+                </svg>
+
+            </div>
+
+
+            <span class="profile-name admin-display-name" id="adminNameTopbar">
+                Rutik Ingle
+            </span>
+
+            <svg
+                class="chevron"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2">
+
+                <path
+                    d="M6 9L12 15L18 9"/>
+
+            </svg>
+
+        </button>
+        <div class="profile-menu" id="adminProfileMenu" hidden>
+            <button type="button" id="openAdminNameDialog">Edit administrator name</button>
+        </div>
+        </div>
+
+    </header>
+
+
+    <!-- =================================================
+         CONTENT
+    ================================================= -->
+
+    <section class="content" id="dashboard-view">
+
+
+        <!-- =================================================
+             HERO
+        ================================================= -->
+
+        <div class="hero-shell">
+        <section class="hero">
+
+
+            <!-- ORBITS -->
+
+            <div
+                class="hero-ring ring-one">
+            </div>
+
+            <div
+                class="hero-ring ring-two">
+            </div>
+
+
+            <!-- HERO CONTENT -->
+
+            <div class="hero-content">
+
+                <div class="hero-small">
+                    Welcome back,
+                </div>
+
+
+                <h1>
+                    LabGuard <span>AI</span>
+                </h1>
+
+
+                <p>
+                    Smart Monitoring for a Safer Lab Environment.
+                </p>
+
+            </div>
+
+
+            <!-- CAMERA ILLUSTRATION -->
+
+            <img
+                class="camera-illustration"
+                src="{{ url_for('static', filename='images/dashboard-camera.png') }}"
+                alt=""
+                aria-hidden="true">
+
+           </section>
+           </div>
+
+
+           <!-- =================================================
+               STATISTICS
+        ================================================= -->
+
+        <section class="stats">
+
+
+            <!-- PEOPLE -->
+
+            <div class="stat-card">
+
+                <div class="stat-content">
+
+                    <div class="stat-value" id="dashboardPeopleCount">--</div>
+
+                    <div class="stat-title">
+                        People in Lab
+                    </div>
+
+                    <div class="stat-description" id="dashboardPeopleNote">Waiting for CAM02</div>
+
+                </div>
+
+
+                <div class="stat-icon people-icon">
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8">
+
+                        <circle
+                            cx="9"
+                            cy="8"
+                            r="3"/>
+
+                        <path
+                            d="M3 19C3 15.7 5.7 13 9 13C12.3 13 15 15.7 15 19"/>
+
+                        <path
+                            d="M16 11C18.2 11 20 12.8 20 15"/>
+
+                    </svg>
+
+                </div>
+
+            </div>
+
+
+            <!-- PCS -->
+
+            <div class="stat-card">
+
+                <div class="stat-content">
+
+                    <div class="stat-value" id="dashboardPCCount">--</div>
+
+                    <div class="stat-title">
+                        PCs Online
+                    </div>
+
+                    <div class="stat-description" id="dashboardPCNote">Waiting for status service</div>
+
+                </div>
+
+
+                <div class="stat-icon pc-icon">
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8">
+
+                        <rect
+                            x="3"
+                            y="4"
+                            width="18"
+                            height="13"
+                            rx="2"/>
+
+                        <path d="M8 21H16"/>
+
+                        <path d="M12 17V21"/>
+
+                    </svg>
+
+                </div>
+
+            </div>
+
+
+            <!-- UNAUTHORIZED -->
+
+            <div class="stat-card">
+
+                <div class="stat-content">
+
+                    <div class="stat-value" id="dashboardUnauthorizedCount">--</div>
+
+                    <div class="stat-title">
+                        Unauthorized
+                    </div>
+
+                    <div class="stat-description">Today's alerts</div>
+
+                </div>
+
+
+                <div class="stat-icon unauthorized-icon">
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8">
+
+                        <path
+                            d="M12 3L20 6V11C20 16 16.8 19.5 12 21C7.2 19.5 4 16 4 11V6L12 3Z"/>
+
+                        <path
+                            d="M12 8V12"/>
+
+                        <circle
+                            cx="12"
+                            cy="15.5"
+                            r=".6"
+                            fill="currentColor"/>
+
+                    </svg>
+
+                </div>
+
+            </div>
+
+
+            <!-- RESTRICTED OBJECTS -->
+
+            <div class="stat-card">
+
+                <div class="stat-content">
+
+                    <div class="stat-value" id="dashboardRestrictedCount">--</div>
+
+                    <div class="stat-title">
+                        Restricted Objects
+                    </div>
+
+                    <div class="stat-description">
+                        Today's detections
+                    </div>
+
+                </div>
+
+
+                <div class="stat-icon restricted-icon">
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8">
+
+                        <circle
+                            cx="12"
+                            cy="12"
+                            r="9"/>
+
+                        <path
+                            d="M6 6L18 18"/>
+
+                    </svg>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             LOWER DASHBOARD
+        ================================================= -->
+
+        <section class="dashboard-grid" id="live-cameras-section">
+
+
+            <!-- =================================================
+                 LIVE CAMERAS
+            ================================================= -->
+
+            <div class="panel">
+
+
+                <div class="panel-header">
+
+                    <div class="panel-title">
+
+                        <span
+                            class="panel-title-icon">
+
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8">
+
+                                <rect
+                                    x="3"
+                                    y="6"
+                                    width="13"
+                                    height="12"
+                                    rx="2"/>
+
+                                <path
+                                    d="M16 10L21 7.5V16.5L16 14"/>
+
+                            </svg>
+
+                        </span>
+
+
+                        <span>
+                            Camera Network
+                        </span>
+
+                    </div>
+
+
+                    <button
+                        class="view-all"
+                        onclick="viewAllCameras()">
+
+                        Camera Settings&nbsp; ›
+
+                    </button>
+
+                </div>
+
+
+                <div class="camera-grid">
+
+                    <div class="camera-card" id="dashboardCamera1" data-camera-id="CAM01">
+                        <img class="camera-stream" alt="CAM01 live camera stream" hidden>
+                        <div class="camera-network-status" aria-live="polite">
+                            <span class="camera-network-icon" aria-hidden="true"></span>
+                            <strong>CAM01</strong>
+                            <span class="camera-stream-label">Loading configuration</span>
+                        </div>
+                        <button class="fullscreen" type="button" aria-label="Expand CAM01 camera stream" title="Expand camera stream">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="camera-card" id="dashboardCamera2" data-camera-id="CAM02">
+                        <img class="camera-stream" alt="CAM02 live camera stream" hidden>
+                        <div class="camera-network-status" aria-live="polite">
+                            <span class="camera-network-icon" aria-hidden="true"></span>
+                            <strong>CAM02</strong>
+                            <span class="camera-stream-label">Loading configuration</span>
+                        </div>
+                        <button class="fullscreen" type="button" aria-label="Expand CAM02 camera stream" title="Expand camera stream">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 LAB ANNOUNCEMENT
+            ================================================= -->
+
+            <div class="announcement-slot" id="announcementPanelSlot">
+            <div
+                class="announcement-panel"
+                id="announcementPanel">
+
+
+                <div
+                    class="announcement-heading">
+
+
+                    <span
+                        class="announcement-speaker">
+
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8">
+
+                            <path
+                                d="M4 10V14H8L17 19V5L8 10H4Z"/>
+
+                            <path
+                                d="M8 14L9 19"/>
+
+                            <path
+                                d="M20 9C21 10.5 21 13.5 20 15"/>
+
+                        </svg>
+
+                    </span>
+
+
+                    <span>
+                        Lab Announcement
+                    </span>
+
+                </div>
+
+
+                <div class="announcement-quick-select" aria-label="Predefined announcements">
+                    <button type="button" title="Please switch off the power supply after use." aria-label="Please switch off the power supply after use." data-message=" Please switch off the power supply after use." onclick="selectAnnouncement(this)"><span class="quick-icon" aria-hidden="true">🔌</span> <span class="quick-label">Power</span></button>
+                    <button type="button" title="Please arrange the chairs properly after use." aria-label="Please arrange the chairs properly after use." data-message=" Please arrange the chairs properly after use." onclick="selectAnnouncement(this)"><span class="quick-icon" aria-hidden="true">🪑</span> <span class="quick-label">Chairs</span></button>
+                    <button type="button" title="Please keep your workstation clean and organized." aria-label="Please keep your workstation clean and organized." data-message=" Please keep your workstation clean and organized." onclick="selectAnnouncement(this)"><span class="quick-icon" aria-hidden="true">🧹</span> <span class="quick-label">Clean</span></button>
+                    <button type="button" title="Please shut down the computer properly after use." aria-label="Please shut down the computer properly after use." data-message=" Please shut down the computer properly after use." onclick="selectAnnouncement(this)"><span class="quick-icon" aria-hidden="true">💻</span> <span class="quick-label">PC</span></button>
+                    <button type="button" title="Please complete your work and leave the laboratory on time." aria-label="Please complete your work and leave the laboratory on time." data-message=" Please complete your work and leave the laboratory on time." onclick="selectAnnouncement(this)"><span class="quick-icon" aria-hidden="true">⏰</span> <span class="quick-label">On time</span></button>
+                    <button type="button" title="Please maintain proper discipline in the laboratory." aria-label="Please maintain proper discipline in the laboratory." data-message="Please maintain proper discipline in the laboratory." onclick="selectAnnouncement(this)"><span class="quick-icon" aria-hidden="true">👥</span> <span class="quick-label">Order</span></button>
+                    <button type="button" title="Please avoid unnecessary mobile phone usage in the laboratory." aria-label="Please avoid unnecessary mobile phone usage in the laboratory." data-message=" Please avoid unnecessary mobile phone usage in the laboratory." onclick="selectAnnouncement(this)"><span class="quick-icon" aria-hidden="true">📵</span> <span class="quick-label">Phones</span></button>
+                </div>
+
+
+                <textarea
+                    id="announcementInput"
+                    class="announcement-input"
+                    placeholder="Enter your announcement..."
+                    maxlength="500"
+                >Please keep the laboratory entrance clear and return equipment after use.</textarea>
+
+                <div
+                    class="announcement-actions">
+
+
+                    <button
+                        class="send-announcement"
+                        onclick="sendAnnouncement()">
+
+                        Send Announcement
+
+                    </button>
+
+
+                    <button
+                        class="clear-announcement"
+                        onclick="clearAnnouncement()">
+
+                        Clear
+
+                    </button>
+
+                </div>
+
+                <div class="announcement-status" id="announcementStatus" role="status" aria-live="polite" data-state="ready">
+                    <span class="announcement-status-dot" aria-hidden="true"></span>
+                    <span id="announcementStatusText">Ready</span>
+                </div>
+
+            </div>
+            </div>
+
+        </section>
+
+    </section>
+
+    <section
+        class="content alert-view announcements-view"
+        id="announcements-view"
+        aria-labelledby="announcements-title"
+        hidden>
+
+        <header class="alert-page-header">
+            <h1 class="alert-page-title" id="announcements-title">Announcements</h1>
+            <p class="alert-page-subtitle">Compose and send a laboratory announcement.</p>
+        </header>
+
+        <div class="announcement-page-frame" id="announcementPagePanelHost"></div>
+    </section>
+
+    <section
+        class="content alert-view user-management-view"
+        id="user-management-view"
+        aria-labelledby="authorized-users-title"
+        hidden>
+
+        <header class="user-management-header">
+            <div>
+                <h1 class="alert-page-title" id="authorized-users-title">Authorized Users</h1>
+            </div>
+            <div class="user-service-status" role="status">
+                <span class="user-service-dot" aria-hidden="true"></span>
+                Enrollment available
+            </div>
+        </header>
+
+        <div class="user-management-grid">
+            <section class="user-management-panel" aria-labelledby="face-registration-title">
+                <div class="user-panel-heading">
+                    <h2 id="face-registration-title">Face Registration</h2>
+                    <span class="user-panel-note">Available</span>
+                </div>
+
+                <div class="user-registration-form">
+                    <label class="user-management-field">Username
+                        <input id="enrollmentUsername" type="text" placeholder="Enter username" autocomplete="off">
+                    </label>
+                    <label class="user-management-field">Department
+                        <input id="enrollmentDepartment" type="text" placeholder="Enter department" autocomplete="off">
+                    </label>
+                    <label class="user-management-field">User Type
+                        <select id="enrollmentUserType" onchange="updateEnrollmentYearField()">
+                            <option value="">Select user type</option>
+                            <option value="student">Student</option>
+                            <option value="staff">Staff</option>
+                        </select>
+                    </label>
+                    <label class="user-management-field" id="enrollmentYearField" hidden>Year
+                        <select id="enrollmentYear" disabled>
+                            <option value="">Select year</option>
+                            <option>First Year</option>
+                            <option>Second Year</option>
+                            <option>Third Year</option>
+                            <option>Final Year</option>
+                        </select>
+                    </label>
+                </div>
+
+                <div class="user-enrollment-workspace">
+                        <div class="user-camera-placeholder" id="userEnrollmentCameraFrame">
+                            <video id="userEnrollmentCamera" autoplay playsinline muted aria-label="Live face registration camera"></video>
+                            <canvas id="userEnrollmentCanvas" width="640" height="480" hidden></canvas>
+                            <div class="user-camera-idle" id="userEnrollmentCameraIdle">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                                    <rect x="3" y="6" width="13" height="12" rx="2"/>
+                                    <path d="M16 10L21 7.5V16.5L16 14"/>
+                                </svg>
+                                <strong>Camera preview</strong>
+                                <span>Start capture to enable your camera.</span>
+                            </div>
+                            <div class="user-camera-prompt" aria-live="polite">
+                                <span id="userEnrollmentCameraStep">STEP 1 OF 5</span>
+                                <strong id="userEnrollmentCameraTitle">LOOK STRAIGHT</strong>
+                                <p id="userEnrollmentCameraInstruction">Keep your face centered and look directly at the camera.</p>
+                            </div>
+                        </div>
+
+                    <div class="user-enrollment-guide">
+                        <div class="user-enrollment-count">
+                            <span>Face Enrollment</span>
+                                <strong id="userEnrollmentCount">0 / 25</strong>
+                        </div>
+                            <progress class="user-enrollment-progress" id="userEnrollmentProgress" max="25" value="0" aria-label="Face enrollment progress"></progress>
+                        <div class="user-current-step">
+                                <span id="userEnrollmentStepNumber">STEP 1 OF 5</span>
+                                <strong id="userEnrollmentStepTitle">LOOK STRAIGHT</strong>
+                                <p id="userEnrollmentInstruction">Keep your face centered and look directly at the camera.</p>
+                        </div>
+                        <div class="user-capture-steps" aria-label="Capture sequence">
+                                <span class="current" data-capture-position="center">1–5<br>STRAIGHT</span>
+                                <span data-capture-position="left">6–10<br>LEFT</span>
+                                <span data-capture-position="right">11–15<br>RIGHT</span>
+                                <span data-capture-position="up">16–20<br>UP</span>
+                                <span data-capture-position="down">21–25<br>DOWN</span>
+                        </div>
+                            <button class="user-capture-button" id="userEnrollmentStartButton" type="button">Start 25-Image Capture</button>
+                            <span class="user-capture-note" id="userEnrollmentStatus" role="status">Enter user details, then start capture.</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="user-management-panel" aria-labelledby="registered-users-title">
+                <div class="user-panel-heading">
+                    <h2 id="registered-users-title">Registered Authorized Users</h2>
+                    <span class="registered-user-count" id="authorizedUserCount">Loading users...</span>
+                </div>
+
+                <div class="registered-user-filters">
+                    <label class="user-management-field user-search-field">Search users
+                        <input id="authorizedUserSearch" type="search" placeholder="Search users">
+                    </label>
+                    <label class="user-management-field">Department
+                        <select id="authorizedDepartmentFilter">
+                            <option value="all" selected>All Departments</option>
+                        </select>
+                    </label>
+                    <label class="user-management-field">User Type
+                        <select id="authorizedTypeFilter">
+                            <option value="all">All Users</option>
+                            <option value="student">Student</option>
+                            <option value="staff">Staff</option>
+                        </select>
+                    </label>
+                    <label class="user-management-field">Year
+                        <select id="authorizedYearFilter">
+                            <option value="all">All Years</option>
+                        </select>
+                    </label>
+                    <button class="alert-clear-filters" type="button" onclick="clearAuthorizedUserFilters()">Clear Filters</button>
+                </div>
+
+                <div class="registered-users-empty" id="registeredUsersList" role="status" aria-live="polite">
+                    <strong>Loading authorized users</strong>
+                    <span>Connecting to MongoDB.</span>
+                </div>
+            </section>
+        </div>
+    </section>
+
+    <section
+        class="content alert-view unauthorized-alert-view"
+        id="unauthorized-entry-view"
+        aria-labelledby="unauthorized-entry-title"
+        hidden>
+
+        <header class="alert-page-header">
+            <div class="alert-page-title-row">
+                <span class="alert-page-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M12 3L20 6V11C20 16 16.8 19.5 12 21C7.2 19.5 4 16 4 11V6L12 3Z"/>
+                        <circle cx="12" cy="10" r="2.1"/>
+                        <path d="M8.8 16C9.2 14.4 10.4 13.5 12 13.5C13.6 13.5 14.8 14.4 15.2 16"/>
+                    </svg>
+                </span>
+                <h1 class="alert-page-title" id="unauthorized-entry-title">Unauthorized Entry Alert</h1>
+            </div>
+        </header>
+
+        <section class="alert-summary-grid" aria-label="Unauthorized entry alert statistics">
+            <article class="alert-stat-card"><div class="alert-stat-value">—</div><div class="alert-stat-label">Recent Alerts</div></article>
+            <article class="alert-stat-card"><div class="alert-stat-value">—</div><div class="alert-stat-label">Today's Alerts</div></article>
+        </section>
+
+        <section class="alert-panel" aria-label="Alert records">
+            <div class="alert-filter-bar unauthorized-filter-bar">
+                <label class="alert-filter-field">Start Time
+                    <input type="text" maxlength="5" placeholder="HH:MM" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" title="Enter 24-hour time as HH:MM, such as 21:05" inputmode="numeric" aria-label="Filter unauthorized entry events from this time in 24-hour format">
+                </label>
+                <label class="alert-filter-field">End Time
+                    <input type="text" maxlength="5" placeholder="HH:MM" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" title="Enter 24-hour time as HH:MM, such as 21:05" inputmode="numeric" aria-label="Filter unauthorized entry events through this time in 24-hour format">
+                </label>
+                <label class="alert-filter-field">Date
+                    <input type="date" aria-label="Filter unauthorized entry events by date">
+                </label>
+                <button class="alert-clear-filters" type="button" onclick="clearUnauthorizedEventFilters()">Clear Filters</button>
+            </div>
+            <div class="alert-empty-state" id="unauthorizedEventsList" role="status" aria-live="polite">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                    <path d="M12 3L20 6V11C20 16 16.8 19.5 12 21C7.2 19.5 4 16 4 11V6L12 3Z"/>
+                    <path d="M9 12H15"/>
+                </svg>
+                <strong>No event records available</strong>
+                <span>Loading events from MongoDB.</span>
+            </div>
+        </section>
+    </section>
+
+    <section
+        class="content alert-view restricted-alert-view"
+        id="restricted-object-alert-view"
+        aria-labelledby="restricted-object-title"
+        hidden>
+
+        <header class="alert-page-header">
+            <div class="alert-page-title-row">
+                <span class="alert-page-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M12 3L21 19H3L12 3Z"/>
+                        <path d="M12 9V13"/>
+                        <circle cx="12" cy="16" r=".7" fill="currentColor"/>
+                    </svg>
+                </span>
+                <h1 class="alert-page-title" id="restricted-object-title">Restricted Object Alert</h1>
+            </div>
+        </header>
+
+        <section class="alert-summary-grid" aria-label="Restricted object detection statistics">
+            <article class="alert-stat-card"><div class="alert-stat-value">—</div><div class="alert-stat-label">Recent Detections</div></article>
+            <article class="alert-stat-card"><div class="alert-stat-value">—</div><div class="alert-stat-label">Today's Detections</div></article>
+        </section>
+
+        <section class="alert-panel" aria-label="Alert records">
+            <div class="alert-filter-bar restricted-filter-bar">
+                <label class="alert-filter-field">Start Time
+                    <input type="text" maxlength="5" placeholder="HH:MM" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" title="Enter 24-hour time as HH:MM, such as 21:05" inputmode="numeric" aria-label="Filter restricted-object detections from this time in 24-hour format">
+                </label>
+                <label class="alert-filter-field">End Time
+                    <input type="text" maxlength="5" placeholder="HH:MM" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" title="Enter 24-hour time as HH:MM, such as 21:05" inputmode="numeric" aria-label="Filter restricted-object detections through this time in 24-hour format">
+                </label>
+                <label class="alert-filter-field">Date
+                    <input type="date" aria-label="Filter restricted object detections by date">
+                </label>
+                <button class="alert-clear-filters" type="button" onclick="clearRestrictedObjectFilters()">Clear Filters</button>
+            </div>
+            <div class="alert-empty-state" id="restrictedEventsList" role="status" aria-live="polite">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                    <path d="M12 3L21 19H3L12 3Z"/>
+                    <path d="M12 9V13"/>
+                    <circle cx="12" cy="16" r=".7" fill="currentColor"/>
+                </svg>
+                <strong>No detection records available</strong>
+                <span>Loading detections from MongoDB.</span>
+            </div>
+        </section>
+    </section>
+
+    <section
+        class="content alert-view pc-monitoring-view"
+        id="pc-monitoring-view"
+        aria-labelledby="pc-monitoring-title"
+        hidden>
+
+        <header class="alert-page-header pc-monitoring-header">
+            <div class="pc-monitoring-heading">
+                <h1 class="alert-page-title" id="pc-monitoring-title">PC Monitoring</h1>
+            </div>
+            <div class="pc-monitoring-status-group">
+                <div class="pc-backend-status" id="pcBackendStatus" role="status">
+                    <span class="pc-backend-dot" aria-hidden="true"></span>
+                    <span id="pcBackendStatusText">Checking PC service</span>
+                </div>
+                <div class="pc-heartbeat-address" id="pcHeartbeatAddress" role="status">
+                    <span>Heartbeat Server IP</span>
+                    <strong id="pcHeartbeatIp">Loading...</strong>
+                </div>
+            </div>
+        </header>
+
+        <section class="pc-summary-grid" aria-label="PC monitoring statistics">
+            <button class="pc-summary-card" id="pcEditTotalButton" type="button" aria-label="Edit Total PCs">
+                <span class="pc-summary-value" id="pcTotalValue">—</span>
+                <span class="pc-summary-label">Total PCs · Edit</span>
+            </button>
+            <article class="pc-summary-card pc-summary-online"><span class="pc-summary-value" id="pcOnlineValue">—</span><span class="pc-summary-label">Online</span></article>
+            <article class="pc-summary-card pc-summary-offline"><span class="pc-summary-value" id="pcOfflineValue">—</span><span class="pc-summary-label">Offline</span></article>
+            <article class="pc-summary-card pc-summary-sleep"><span class="pc-summary-value" id="pcSleepValue">—</span><span class="pc-summary-label">Sleep Mode</span></article>
+        </section>
+
+        <section class="pc-monitoring-panel" aria-labelledby="pc-list-title">
+            <div class="pc-monitoring-panel-header">
+                <h2 id="pc-list-title">Monitored PCs</h2>
+            </div>
+            <div class="pc-monitoring-toolbar">
+                <input id="pcSearchInput" type="search" placeholder="Search PC name or ID" aria-label="Search PC by name or ID">
+                <select id="pcStatusFilter" aria-label="Filter PCs by status">
+                    <option value="all">All Statuses</option>
+                    <option value="Online">Online</option>
+                    <option value="Offline">Offline</option>
+                    <option value="Sleep Mode">Sleep Mode</option>
+                </select>
+                <select id="pcSortFilter" aria-label="Sort PCs">
+                    <option value="recent">Recently Active</option>
+                    <option value="name">PC Name</option>
+                    <option value="status">Status</option>
+                    <option value="last-seen">Last Seen</option>
+                </select>
+                <button class="button pc-clear-filters" id="pcClearFiltersButton" type="button">Clear Filters</button>
+                <button class="refresh-button" id="pcRefreshButton" type="button">Refresh</button>
+            </div>
+            <div class="pc-card-grid" id="pcCardGrid" aria-live="polite">
+                <div class="pc-grid-message">Loading PC monitoring data...</div>
+            </div>
+        </section>
+    </section>
+
+    <section
+        class="content alert-view camera-settings-view"
+        id="camera-settings-view"
+        aria-labelledby="settings-title"
+        hidden>
+
+        <header class="alert-page-header">
+            <h1 class="alert-page-title" id="settings-title">Settings</h1>
+            <p class="alert-page-subtitle">Manage the camera connections for this laboratory.</p>
+        </header>
+
+        <section class="camera-settings-card" aria-labelledby="camera-settings-title">
+            <div class="camera-settings-card-header">
+                <h2 id="camera-settings-title">Camera Settings</h2>
+            </div>
+            <form class="camera-settings-form" id="camera-settings-form">
+                <label class="camera-settings-field" for="camera-1-ip">Cam 1 IP Address
+                    <input id="camera-1-ip" name="cam1Ip" type="text" inputmode="decimal" placeholder="192.168.1.101" autocomplete="off" required>
+                </label>
+                <label class="camera-settings-field" for="camera-2-ip">Cam 2 IP Address
+                    <input id="camera-2-ip" name="cam2Ip" type="text" inputmode="decimal" placeholder="192.168.1.102" autocomplete="off" required>
+                </label>
+                <div class="camera-settings-actions">
+                    <button class="camera-settings-save" type="submit">Save</button>
+                    <p class="camera-settings-status" id="camera-settings-status" role="status" aria-live="polite"></p>
+                </div>
+            </form>
+        </section>
+    </section>
+
+    <dialog class="pc-monitoring-dialog" id="pcSettingsDialog">
+        <div class="pc-dialog-header"><h2>Edit Total PCs</h2></div>
+        <div class="pc-dialog-body">
+            <label for="pcTotalInput">Number of PCs<input id="pcTotalInput" type="number" min="1" step="1"></label>
+            <p class="validation-message" id="pcTotalError" role="alert" hidden></p>
+        </div>
+        <div class="pc-dialog-actions">
+            <button class="button" type="button" data-close="pc-settings">Cancel</button>
+            <button class="button button-primary" type="button" id="pcSaveTotalButton">Save</button>
+        </div>
+    </dialog>
+
+    <dialog class="pc-monitoring-dialog" id="adminNameDialog" aria-labelledby="adminNameDialogTitle">
+        <div class="pc-dialog-header"><h2 id="adminNameDialogTitle">Edit administrator name</h2></div>
+        <div class="pc-dialog-body">
+            <label for="adminNameInput">Name<input id="adminNameInput" type="text" maxlength="60" autocomplete="name"></label>
+            <p class="validation-message" id="adminNameError" role="alert" hidden></p>
+        </div>
+        <div class="pc-dialog-actions">
+            <button class="button" type="button" id="cancelAdminNameButton">Cancel</button>
+            <button class="button button-primary" type="button" id="saveAdminNameButton">Save</button>
+        </div>
+    </dialog>
+
+</main>
+
+</div>
+
+
+<script src="{{ url_for('static', filename='js/script.js') }}?v=lab-rules-alert-1"></script>
+
+</body>
+</html>

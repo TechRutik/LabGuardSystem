@@ -1,0 +1,9 @@
+flask
+pymongo
+python-dotenv
+opencv-python
+numpy
+requests
+ultralytics
+uniface[cpu]
+piper-tts>=1.2,<2.0
