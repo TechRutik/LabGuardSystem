@@ -1,15 +1,120 @@
 # LabGuard AI
 
-**Intelligent lab security and monitoring**
+**A computer laboratory monitoring and alerting project**
 
-LabGuard AI is a web-based project that brings laboratory camera events and computer status into one dashboard. It is designed to help staff review activity and alerts; detections should be checked by a responsible person.
+LabGuard AI combines two camera-monitoring workflows, PC heartbeat reporting, and a web dashboard. It helps laboratory staff review configured detections and device status in one place. The system is a student project and monitoring aid; detections need human review before anyone acts on them.
 
 ![LabGuard AI dashboard preview](assets/screenshots/01-dashboard-overview.png)
 
+## What it does
+
+- **Face monitoring (CAM01):** SCRFD locates faces, then ArcFace through UniFace compares them with enrolled users. Candidate events and snapshots can be reviewed in the dashboard.
+- **Movement evidence:** CAM01 estimates an image region below each face track and checks for visible movement. It can save a short GIF clip when movement is detected; this is a motion estimate, not full body-pose recognition.
+- **Restricted-object monitoring (CAM02):** YOLO11n and a custom snack model check for configured categories such as bags, bottles, and food. Region, confidence, and timing rules control which detections become events.
+- **PC status:** The heartbeat service receives updates from monitored computers and reports their latest status and last-seen time. A PC monitoring client must be configured to send those updates.
+- **Alerts and announcements:** Qualifying events can trigger Telegram messages and configured spoken alerts. Administrators can also send lab announcements from the dashboard.
+- **Event review:** MongoDB stores user, camera, and event records. Event snapshots are saved as files and linked to their records for dashboard review.
+
+## System flow
+
+```mermaid
+flowchart LR
+    C1[CAM01 face stream] --> F[SCRFD detection and ArcFace comparison]
+    C2[CAM02 object stream] --> O[YOLO11n and custom snack model]
+    F --> E[Event records]
+    O --> E
+    E --> DB[(MongoDB)]
+    E --> S[Snapshot files]
+    DB --> W[Flask web dashboard]
+    S --> W
+    P[PC monitoring clients] --> H[Heartbeat service]
+    H --> W
+    E --> N[Optional Telegram and voice alerts]
+    W --> R[Administrator review]
+```
+
+## Technology
+
+- Python, Flask, and HTML/CSS/JavaScript
+- MongoDB and PyMongo
+- OpenCV
+- SCRFD and ArcFace through UniFace
+- YOLO11n with a project-specific object model
+- Telegram Bot API
+- Piper voice synthesis, with optional ElevenLabs integration
+
+## Run locally
+
+### Prerequisites
+
+- Python and pip
+- A reachable MongoDB database
+- Camera streams reachable from the machine running LabGuard AI
+- Optional Telegram credentials for Telegram alerts
+
+### Setup
+
+1. Create and activate a virtual environment:
+
+   ```bash
+   python -m venv .venv
+   ```
+
+   Windows PowerShell:
+
+   ```powershell
+   .venv\Scripts\Activate.ps1
+   ```
+
+   macOS or Linux:
+
+   ```bash
+   source .venv/bin/activate
+   ```
+
+2. Install dependencies:
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+3. Create a local environment file:
+
+   ```powershell
+   Copy-Item .env.example .env
+   ```
+
+   On macOS or Linux, use `cp .env.example .env`.
+
+4. Set `MONGODB_URI` in `.env`. Add Telegram or ElevenLabs credentials only if you plan to use those services.
+5. Start LabGuard AI:
+
+   ```bash
+   python run.py
+   ```
+
+6. Open [http://127.0.0.1:5000](http://127.0.0.1:5000) and configure the CAM01 and CAM02 camera IP addresses on the Settings page.
+
+The launcher starts the camera services, PC heartbeat server, and Flask dashboard. Camera services wait for camera configuration and a reachable stream. The dashboard uses `http://127.0.0.1:5001` for the local PC heartbeat server by default.
+
+## Configuration
+
+| Variable | Purpose |
+| --- | --- |
+| `MONGODB_URI` | MongoDB connection string; required |
+| `MONGODB_DATABASE` | Database name; defaults to `labguard` in `.env.example` |
+| `MONGODB_COLLECTION` | Authorized-user collection name; defaults to `registered_users` in `.env.example` |
+| `LABGUARD_BOT_TOKEN` | Telegram bot token; optional |
+| `LABGUARD_CHAT_ID` | Telegram destination chat; optional |
+| `ELEVENLABS_API_KEY` | Enables the optional ElevenLabs voice provider |
+| `ELEVENLABS_VOICE_ID` | Optional ElevenLabs voice selection |
+| `ELEVENLABS_MODEL_ID` | Optional ElevenLabs model selection |
+
+Keep `.env` private. Do not commit database credentials, bot tokens, API keys, or private camera addresses.
 
 ## Screenshots
 
-Click any image to view it at full size.
+Click an image to view it at full size.
 
 <table>
   <tr>
@@ -33,54 +138,13 @@ Click any image to view it at full size.
     <td><a href="assets/screenshots/10-announcements.png"><img src="assets/screenshots/10-announcements.png" alt="Lab announcement interface" width="480"></a><br>Announcements</td>
   </tr>
 </table>
-## Features
 
-- Dashboard for camera status, events, announcements, and monitored PCs
-- Face detection and comparison with enrolled users
-- Configurable restricted-object detection, including bags, bottles, and food
-- PC status reporting through client heartbeat messages
-- Event records and snapshots for later review
-- Optional Telegram and voice notifications when configured
+## Limitations and responsible use
 
-## How it works
-
-LabGuard AI combines a Flask web application with separate camera-monitoring and PC-monitoring services. Camera events and application data are stored in MongoDB, while event snapshots are saved as image files. The dashboard brings the available status and event information together for review.
-
-## Technology
-
-- Python and Flask
-- MongoDB and PyMongo
-- OpenCV
-- SCRFD and ArcFace through UniFace for face detection and comparison
-- YOLO11 and a custom model for configured object categories
-- Telegram Bot API and optional voice notifications
-
-## Run locally
-
-1. Create and activate a Python virtual environment.
-2. Install the project dependencies:
-
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-3. Copy `.env.example` to `.env` and add the connection details and credentials for the services you plan to use.
-4. Configure the camera streams and MongoDB connection for your environment.
-5. Start the services:
-
-   ```bash
-   python run.py
-   ```
-
-Camera feeds and external notifications require valid local configuration. Keep `.env` private and never commit real credentials, bot tokens, or API keys.
-
-## Limitations
-
-Detection can be affected by lighting, camera placement, image quality, and network availability. PC status depends on clients continuing to send heartbeat messages. Evaluate the system in the intended environment and have staff review detections before acting on them.
+Detection quality depends on camera placement, lighting, image quality, network connectivity, and model thresholds. Computer status can become stale if a client stops sending heartbeat messages. Face embeddings and event images are sensitive data; limit access and retention, and review detections in context before taking action.
 
 ## Project team
 
 Suraj Deshmukh, Sahil Bhele, Rutik Ingle, Darshan Mirge, and Kunal Rathod  
 Government Polytechnic, Amravati  
 Project guide: Prof. G. R. Savant
-
