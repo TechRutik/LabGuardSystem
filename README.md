@@ -114,7 +114,7 @@ Keep `.env` private. Do not commit database credentials, bot tokens, API keys, o
 
 ## Screenshots
 
-Click an image to view it at full size.
+
 
 <table>
   <tr>
